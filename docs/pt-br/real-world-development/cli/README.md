@@ -3,12 +3,12 @@ slug: pt-br/real-world-development/cli
 title: "CLI do GitHub Copilot"
 authors:
   - geektrainer
-lastUpdated: 2026-06-30
+lastUpdated: 2026-09-18
 ---
 
-O **[GitHub Copilot CLI](https://docs.github.com/copilot/concepts/agents/about-copilot-cli)** coloca o GitHub Copilot no seu terminal como um assistente de programação baseado em agentes. Ele explora bases de código, gera código, executa comandos e se conecta a ferramentas externas — tudo pela linha de comando, para que você mantenha o foco sem trocar para um editor gráfico.
+O **[GitHub Copilot CLI][about-copilot-cli]** coloca o GitHub Copilot no seu terminal como um assistente de programação baseado em agentes. Ele explora bases de código, gera código, executa comandos e se conecta a ferramentas externas — tudo pela linha de comando, para que você mantenha o foco sem trocar para um editor gráfico.
 
-Ao longo destas lições, você instalará e autenticará o Copilot CLI, depois fornecerá contexto do projeto com instruções personalizadas antes de usar o modo plan para gerar um recurso de forma deliberada. Você conectará o servidor MCP do Playwright para testar esse recurso em um navegador real e, em seguida, ampliará o Copilot com skills de agente reutilizáveis e agentes personalizados. Por fim, você explorará comandos de barra para gerenciar contexto, modelos e compartilhamento, e concluirá com uma revisão do que criou. Você também pode seguir uma [série opcional de três módulos com GitHub Copilot CLI e Foundry][foundry] para preparar um modelo, criar e implantar um agente hospedado e integrá-lo ao site.
+O workshop acompanha um fluxo contínuo de trabalho no Tailspin Toys. Você preparará o projeto no GitHub Codespaces e instalará o Copilot CLI; adicionará avaliações por estrelas e fará o merge do primeiro pull request (PR); planejará e implementará a filtragem com os modos Plan e Autopilot; atualizará as instruções do repositório e a skill `quality-checks`; validará o comportamento com o Playwright MCP; criará um agente de garantia de qualidade (QA); e revisará a mudança completa com o Agent Merge. Você também explorará comandos de barra para contexto, modelos, compartilhamento e delegação opcional para o agente de nuvem. A [série opcional do Foundry][foundry] adiciona um agente hospedado em três módulos.
 
 ## Lições
 
@@ -16,22 +16,24 @@ Ao longo destas lições, você instalará e autenticará o Copilot CLI, depois 
 |----------|-------|-------------|
 | [0. Pré-requisitos][ex0] | Configuração | Crie seu repositório e seu codespace |
 | [1. Instalar o Copilot CLI][ex1] | Instalação | Instale e autentique o Copilot CLI |
-| [2. Instruções personalizadas][ex2] | Contexto | Adicione uma instrução e veja como o Copilot CLI a segue |
-| [3. Geração de código][ex3] | Geração de código | Use o modo plan e gere recursos |
-| [4. Testar com o MCP do Playwright][ex4] | Ferramentas externas | Adicione o servidor MCP do Playwright e teste seu recurso em um navegador |
-| [5. Skills de agente][ex5] | Skills | Aprimore o Copilot com skills especializadas |
-| [6. Agentes personalizados][ex6] | Agentes | Revise e use agentes personalizados |
-| [7. Comandos de barra][ex7] | Recursos da CLI | Explore contexto, modelos, compartilhamento e a delegação opcional para o agente de nuvem |
-| [9. Revisão][ex9] | Resumo | Revise os principais conceitos e os próximos passos |
-| [Opcional: Incorpore o Foundry][foundry] | Agentes hospedados | Prepare um modelo, crie e implante um Backer Concierge baseado no catálogo e conecte-o ao site |
+| [2. Adicione avaliações por estrelas][ex2] | Primeira mudança | Exiba avaliações existentes e a alternativa para itens sem avaliação; depois, faça merge do primeiro PR |
+| [3. Modos de agente: Plan e Autopilot][ex3] | Modos de agente | Planeje o recurso a partir da issue, implemente com Autopilot e revise no modo Interactive |
+| [4. Oriente o Copilot com instruções personalizadas][ex4] | Contexto | Revise e atualize as instruções e aplique-as à filtragem |
+| [5. Personalize e use a skill `quality-checks`][ex5] | Verificações repetíveis | Altere o formato do relatório da skill e execute-a |
+| [6. Valide a funcionalidade com o Playwright MCP][ex6] | Observação no navegador | Configure o MCP na CLI e inspecione o comportamento da filtragem |
+| [7. Crie e use um agente de QA][ex7] | Requisitos e cobertura | Crie um perfil especializado e reúna evidências da verificação final |
+| [8. Crie e faça merge do PR do recurso][ex8] | Revisão e merge | Revise a mudança completa e use o Agent Merge |
+| [9. Comandos de barra no GitHub Copilot CLI][ex9] | Recursos da CLI | Explore contexto, modelos, compartilhamento e delegação opcional |
+| [10. Revisão e próximos passos][ex10] | Resumo | Revise o fluxo, as personalizações reutilizáveis e outros recursos |
+| [Opcional: incorpore o Foundry][foundry] | Agentes hospedados | Prepare um modelo, implante um agente baseado em catálogo e conecte-o ao site |
 
 ## Pré-requisitos
 
 Antes de participar deste workshop, verifique se você tem:
 
 - [ ] Uma conta do GitHub com um plano ativo **Copilot Student, Pro, Pro+, Business ou Enterprise**
-- [ ] Familiaridade básica com operações de terminal e linha de comando
-- [ ] O Git instalado e configurado
+- [ ] Permissão para criar um repositório e um Codespace
+- [ ] Familiaridade básica com operações de terminal ou linha de comando
 
 > [!TIP]
 > Não tem um plano pago? Estudantes verificados podem obter o GitHub Copilot gratuitamente por meio do [GitHub Education][callout-student-plan-education]. O plano **Copilot Student** inclui os recursos de agente, MCP, revisão de código e Copilot CLI usados neste workshop. Portanto, você pode concluir todos os percursos com esse plano.
@@ -41,16 +43,19 @@ Antes de participar deste workshop, verifique se você tem:
 
 ## Começar
 
-[**Comece pela Lição 0: Pré-requisitos →**][ex0]
+**[Comece pelos pré-requisitos →][ex0]**
 
+[about-copilot-cli]: https://docs.github.com/copilot/concepts/agents/about-copilot-cli
 [ex0]: 0-prerequisites/
 [ex1]: 1-install-copilot-cli/
-[ex2]: 2-custom-instructions/
-[ex3]: 3-generating-code/
-[ex4]: 4-mcp/
+[ex2]: 2-add-star-rating/
+[ex3]: 3-agent-modes/
+[ex4]: 4-custom-instructions/
 [ex5]: 5-agent-skills/
-[ex6]: 6-custom-agents/
-[ex7]: 7-slash-commands/
+[ex6]: 6-mcp-playwright/
+[ex7]: 7-qa-agent/
+[ex8]: 8-create-pull-request/
+[ex9]: 9-cli-power-tools/
+[ex10]: 10-review/
 [foundry]: 8-foundry-agent/
-[ex9]: 9-review/
 [callout-student-plan-education]: https://github.com/education/students
